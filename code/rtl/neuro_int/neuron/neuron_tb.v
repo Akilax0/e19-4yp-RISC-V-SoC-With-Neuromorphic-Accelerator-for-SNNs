@@ -339,7 +339,8 @@ module neuron_tb ();
 
 initial begin
 $fsdbDumpfile("utest_top_simulation.fsdb");
-$fsdbDumpvars();
+$fsdbDumpvars("+all");
+$fsdbDumpMDA();
 end
 
 
