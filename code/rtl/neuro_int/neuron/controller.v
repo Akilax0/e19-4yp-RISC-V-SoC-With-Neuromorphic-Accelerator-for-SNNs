@@ -8,8 +8,7 @@ module controller(
     output reg [31:0] value,
     output reg [9:0] address,
     output reg [2:0] decay_mode,
-    output reg [2:0] init_mode_adder,
-    output reg [1:0] adder_model,
+    output reg [1:0] init_mode_adder,
     output reg init_mode_acc,
     output reg neuron_mode
 );
@@ -38,7 +37,6 @@ module controller(
             address <= 0;
             value <= 0;
             decay_mode <= 0;
-            adder_model <= 0;
             init_mode_adder <= 0;
             init_mode_acc <= 0;
             controller_mode <= 0;
@@ -64,25 +62,19 @@ module controller(
                     controller_status <= `MODE_LOAD;
                 end
             end else if (controller_status == `MODE_LOAD) begin
-                buffer[buffer_status] <= data;
-                buffer_status <= buffer_status + 1;
-                if (buffer_status == `ADDRESS_DONE) begin
-                    decay_mode <= buffer[0][2:0];
-                    init_mode_adder <= buffer[0][5:3];
-                    adder_model <= buffer[0][7:6];
-                    init_mode_acc <= data[0];
-                    buffer_status <= 0;
-                    if (controller_mode == `SET_CONTROL_SIGNALS) begin
-                        controller_status <= `MODE_SELECT;
-                    end else begin
-                        controller_status <= `MODE_BUFFER;
-                        if(controller_mode == `ADDR_WEIGHT_SET) begin
-                            buffer_mode <= `BUFFER_ADDRESS;
-                        end else if(controller_mode == `WEIGHT_SET) begin
-                            buffer_mode <= `BUFFER_VALUE;
-                        end
-                    end                    
-                end
+                decay_mode <= data[2:0];
+                init_mode_adder <= data[4:3];
+                init_mode_acc <= data[5];
+                if (controller_mode == `SET_CONTROL_SIGNALS) begin
+                    controller_status <= `MODE_SELECT;
+                end else begin
+                    controller_status <= `MODE_BUFFER;
+                    if(controller_mode == `ADDR_WEIGHT_SET) begin
+                        buffer_mode <= `BUFFER_ADDRESS;
+                    end else if(controller_mode == `WEIGHT_SET) begin
+                        buffer_mode <= `BUFFER_VALUE;
+                    end
+                end                    
             end else if (controller_status == `MODE_BUFFER) begin
                 buffer[buffer_status] <= data;
                 buffer_status <= buffer_status + 1;
