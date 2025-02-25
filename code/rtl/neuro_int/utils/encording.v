@@ -4,12 +4,12 @@
 `define LIF4 3'b010
 `define LIF8 3'b011
 `define LIF24 3'b100
-`define IDLE 3'b111
+`define IDLE_DECAY 3'b111
 
 // Adder init mode
 `define DEFAULT 2'b00
 `define VT 2'b01
-`define IDLE 2'b11
+`define IDLE_ADDER 2'b11
 
 // controller working modes
 `define ADDR_WEIGHT_SET 8'b11111111

@@ -11,10 +11,8 @@ module neuron (
     wire [9:0] address;
     wire [31:0] value;
     wire [2:0] decay_mode;
-    wire [1:0] adder_model;
-    wire [2:0] init_mode_adder;
+    wire [1:0] init_mode_adder;
     wire init_mode_acc;
-    wire neuron_mode;
 
     wire [31:0] new_potential, final_potential;
     wire [31:0] output_potential_decay;
@@ -35,9 +33,7 @@ module neuron (
         .address(address),
         .decay_mode(decay_mode),
         .init_mode_adder(init_mode_adder),
-        .adder_model(adder_model),
-        .init_mode_acc(init_mode_acc),
-        .neuron_mode(neuron_mode)
+        .init_mode_acc(init_mode_acc)
     );
 
     accumulator acc (
@@ -68,7 +64,6 @@ module neuron (
         .load(adder_load),
         .input_weight(input_weight),
         .decayed_potential(decayed_potential),
-        .model(adder_model),
         .init_mode(init_mode_adder),
         .final_potential(final_potential),
         .done(adder_done),
@@ -76,14 +71,14 @@ module neuron (
     );
 
     assign weight_load = (init_mode_acc == 1'b1) ? load : 0;
-    assign src_addr = (neuron_mode == 1'b1) ? address : src_addr_in;
+    assign src_addr = (init_mode_acc == 1'b1) ? address : src_addr_in;
     assign weight_in = (init_mode_acc == 1'b1) ? value : 0;
 
-    assign decay_load = (decay_mode == `IDLE) ? load : adder_done;
-    assign new_potential = (decay_mode == `IDLE) ? value : final_potential;
+    assign decay_load = (decay_mode == `IDLE_DECAY) ? load : adder_done;
+    assign new_potential = (decay_mode == `IDLE_DECAY) ? value : final_potential;
 
-    assign adder_load = (init_mode_adder == `DEFAULT) ? 0 : (init_mode_adder == `IDLE) ? 0 : load;
-    assign input_weight = (init_mode_adder == `DEFAULT) ? accumulated_out : (init_mode_adder == `IDLE) ? 0 : value;
+    assign adder_load = (init_mode_adder == `DEFAULT) ? 0 : (init_mode_adder == `IDLE_ADDER) ? 0 : load;
+    assign input_weight = (init_mode_adder == `DEFAULT) ? accumulated_out : (init_mode_adder == `IDLE_ADDER) ? 0 : value;
     assign decayed_potential = output_potential_decay;
 
 endmodule

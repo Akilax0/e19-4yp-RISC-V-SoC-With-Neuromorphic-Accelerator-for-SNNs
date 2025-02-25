@@ -1,6 +1,4 @@
 `include "../utils/encording.v"
-`include "../utils/multiplier_32bit.v"
-`include "../utils/shifter_32bit.v"
 `include "../decay/potential_decay.v"
 `include "../adder/potential_adder.v"
 `include "../accumulator/accumulator.v"
@@ -50,90 +48,38 @@ module neuron_tb ();
         // last flip is end packet and it will send load signal to registers
 
         // controll register set
-        // [<adder_model[7:6]> <init_mode_adder[5:3]> <decay_mode[2:0]>] [<reserved><init_mode_acc>]
+        // [<init_mode_acc[5]> <init_mode_adder[4:3]> <decay_mode[2:0]>]
 
         // Set a weight
         #30 data = 8'b11111111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00111000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000101;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-        #50;
-
-        // Set a weight
-        #30 data = 8'b11111111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00111000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-        #50;
-
-        // Set a weight
-        #30 data = 8'b11111111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00111000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-        #50;
-
-        // Set decay potential
-        #30 data = 8'b11111110;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00111111;
         load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000001;
+        load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
+        #30 data = 8'b00000011;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000100;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000101;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000000;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000000;
+        load_data <= 1; #10 load_data <= 0;
+
+        #50;
+
+        // Set a weight
+        #30 data = 8'b11111111;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00111111;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000010;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000011;
         load_data <= 1; #10 load_data <= 0;
@@ -141,95 +87,37 @@ module neuron_tb ();
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000000;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000000;
+        load_data <= 1; #10 load_data <= 0;
 
         #50;
 
-        // Set adder A
-        #30 data = 8'b11111110;
+        // Set a weight
+        #30 data = 8'b11111111;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00001000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000101;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        // Set adder B
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00010000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100010;
+        #30 data = 8'b00111111;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000011;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        // Set adder C
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00011000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100010;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000011;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
+        #30 data = 8'b00000100;
+        load_data <= 1; #10 load_data <= 0;
+        #30 data = 8'b00000001;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        // Set adder D
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100000;
-        load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10000111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
 
         // Set VT
         #30 data = 8'b11111110;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00101000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
+        #30 data = 8'b00001111;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b10101111;
         load_data <= 1; #10 load_data <= 0;
@@ -242,34 +130,31 @@ module neuron_tb ();
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
 
-                #50;
+        #50;
 
-        // Set U
+        // Set decay potential
         #30 data = 8'b11111110;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00110000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
+        #30 data = 8'b00011111;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b10101111;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000010;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00010011;
+        #30 data = 8'b00000011;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
+        #30 data = 8'b00000100;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
 
-                #50;
+        #50;       
+
 
         // Set working mode
         #30 data = 8'b11111101;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;

@@ -9,8 +9,7 @@ module controller(
     output reg [9:0] address,
     output reg [2:0] decay_mode,
     output reg [1:0] init_mode_adder,
-    output reg init_mode_acc,
-    output reg neuron_mode
+    output reg init_mode_acc
 );
 
     reg [7:0] controller_mode;
@@ -18,7 +17,7 @@ module controller(
     reg [7:0] buffer [2:0];
     reg [1:0] buffer_status;
     reg [1:0] buffer_mode;
-    reg data_ready, prev_load_data;
+    reg data_ready, prev_load_data, neuron_mode;
 
     always @(posedge clk) begin
         prev_load_data <= load_data;
@@ -53,8 +52,6 @@ module controller(
                     load <= 1;
                     neuron_mode <= 0;
                     controller_status <= `MODE_SELECT;
-                    address <= 0;
-                    value <= 0;
                 end else begin
                     load <= 0;
                     neuron_mode <= 1;
@@ -93,6 +90,9 @@ module controller(
                     end
                 end
             end
+        end else if(!neuron_mode) begin
+            address <= 0;
+            value <= 0;
         end
     end
 
