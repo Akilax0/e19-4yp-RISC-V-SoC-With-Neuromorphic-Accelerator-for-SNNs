@@ -56,6 +56,7 @@ module potential_adder (
             spike <= ((input_weight + decayed_potential) > v_threshold);
             done <= 1;
         end else begin
+            spike <= 0;
             done <= 0;
         end
     end
