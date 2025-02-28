@@ -1,3 +1,12 @@
+
+`include "../utils/encording.v"
+`include "../utils/multiplier_32bit.v"
+`include "../utils/shifter_32bit.v"
+`include "../decay/potential_decay.v"
+`include "../adder/potential_adder.v"
+`include "../accumulator/accumulator.v"
+`include "controller.v"
+
 `timescale 1ns/100ps
 
 module neuron (

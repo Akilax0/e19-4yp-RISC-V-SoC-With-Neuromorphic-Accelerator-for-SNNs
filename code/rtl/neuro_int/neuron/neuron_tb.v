@@ -1,10 +1,3 @@
-`include "../utils/encording.v"
-`include "../utils/multiplier_32bit.v"
-`include "../utils/shifter_32bit.v"
-`include "../decay/potential_decay.v"
-`include "../adder/potential_adder.v"
-`include "../accumulator/accumulator.v"
-`include "controller.v"
 `include "neuron.v"
 `timescale 1ns/100ps
 
@@ -338,10 +331,9 @@ module neuron_tb ();
     end
 
 initial begin
-$fsdbDumpfile("utest_top_simulation.fsdb");
+$fsdbDumpfile("neuron_simulation.fsdb");
 $fsdbDumpvars("+all");
 $fsdbDumpMDA();
 end
-
 
 endmodule
