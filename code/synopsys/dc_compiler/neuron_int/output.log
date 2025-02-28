@@ -1,0 +1,1390 @@
+Starting shell in Topographical mode...
+Initializing gui preferences from file  /home/e19129/.synopsys_dc_gui/preferences.tcl
+Current time:       Fri Feb 28 19:02:45 2025
+Hostname:           localhost.localdomain
+CPU Model:          Intel(R) Xeon(R) CPU E5-1630 v3 @ 3.70GHz
+CPU Details:        Cores = 8 : Sockets = 1 : Cache Size = 10240 KB : Freq = 3.80 GHz
+OS:                 Linux 4.18.0-553.36.1.el8_10.x86_64
+RAM:                 31 GB (Free   3 GB)
+Swap:                15 GB (Free  15 GB)
+Work Filesystem:    /home mounted to /dev/mapper/almalinux-home
+Tmp Filesystem:     / mounted to /dev/mapper/almalinux-root
+Work Disk:          151 GB (Free  14 GB)
+Tmp Disk:            69 GB (Free   7 GB)
+
+CPU Load: 3%, Ram Free: 3 GB, Swap Free: 15 GB, Work Disk Free: 14 GB, Tmp Disk Free: 7 GB
+# Source the setup file
+source setup.tcl
+
+==================================================================
+
+Library Settings:
+search_path:              . /storage/synopsys/syn/V-2023.12-SP5-3/libraries/syn /storage/synopsys/syn/V-2023.12-SP5-3/dw/syn_ver /storage/synopsys/syn/V-2023.12-SP5-3/dw/sim_ver /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron ./alib-52  ./ref/DBs ./ref/CLIBs ./ref/tech ./scripts
+link_library:             * saed32hvt_ss0p75v125c.db saed32hvt_ss0p75vn40c.db saed32lvt_ss0p75v125c.db saed32lvt_ss0p75vn40c.db
+target_library:           saed32hvt_ss0p75v125c.db saed32hvt_ss0p75vn40c.db saed32lvt_ss0p75v125c.db saed32lvt_ss0p75vn40c.db
+physical libraries:       saed32_hvt.ndm saed32_lvt.ndm saed32_rvt.ndm
+physical design library:  syn_lab
+
+==================================================================
+# Create or open the technology library
+if {![file exists $NDM_DESIGN_LIB]} { create_lib -technology $TECH_FILE -ref_libs $NDM_REFERENCE_LIBS $NDM_DESIGN_LIB
+} else {
+    open_lib $NDM_DESIGN_LIB
+}
+Information: Loading library file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/syn_lab' (FILE-007)
+Information: Loading library file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_hvt.ndm' (FILE-007)
+Information: Loading library file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_lvt.ndm' (FILE-007)
+Information: Loading library file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_rvt.ndm' (FILE-007)
+Information: Using the 'open_lib' command has enabled NDM mode for the current Design Compiler NXT session. (DCT-294)
+1
+# Check for library issues
+check_library
+1
+# Set the TLU Plus files
+set_tlu_plus_files -max_tluplus $TLUPLUS_MAX_FILE -tech2itf_map $MAP_FILE
+1
+# Check correctness of TLU Plus files
+check_tlu_plus_files
+
+Sanity check for TLU+ vs MW-Tech files:
+ max_tlu+: /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/tech/saed32nm_1p9m_Cmax.tluplus
+ min_tlu+: **NONE**
+ mapping_file: /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/tech/saed32nm_tf_itf_tluplus.map
+ max_emul_tlu+: **NONE**
+ min_emul_tlu+: **NONE**
+ MW design lib: syn_lab
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+[ Passed! ]
+----------------- Check Ends ------------------
+1
+# Read the design
+analyze -f verilog "neuron.v"
+Running PRESTO HDLC
+Compiling source file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/neuron.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/encording.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/multiplier_32bit.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/shifter_32bit.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../decay/potential_decay.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../adder/potential_adder.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../accumulator/accumulator.v
+Opening include file /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/controller.v
+Presto compilation completed successfully.
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75vn40c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75vn40c.db'
+1
+# Create the unmapped GTECH cell netlist
+elaborate neuron
+Loading db file '/storage/synopsys/syn/V-2023.12-SP5-3/libraries/syn/gtech.db'
+Loading db file '/storage/synopsys/syn/V-2023.12-SP5-3/libraries/syn/standard.sldb'
+  Loading link library 'saed32hvt_ss0p75v125c'
+  Loading link library 'saed32hvt_ss0p75vn40c'
+  Loading link library 'saed32lvt_ss0p75v125c'
+  Loading link library 'saed32lvt_ss0p75vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (neuron)
+Elaborated 1 design.
+Current design is now 'neuron'.
+Information: Building the design 'controller'. (HDL-193)
+
+Inferred memory devices in process
+        in routine controller line 24 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/controller.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+| prev_load_data_reg  | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|   data_ready_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine controller line 35 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/controller.v'.
+=================================================================================
+|     Register Name     |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+=================================================================================
+|    buffer_mode_reg    | Flip-flop |   2   |  Y  | N  | N  | N  | N  | N  | N  |
+|   init_mode_acc_reg   | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+| controller_status_reg | Flip-flop |   2   |  Y  | N  | N  | N  | N  | N  | N  |
+|    neuron_mode_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|  controller_mode_reg  | Flip-flop |   8   |  Y  | N  | N  | N  | N  | N  | N  |
+|      buffer_reg       | Flip-flop |  24   |  Y  | N  | N  | N  | N  | N  | N  |
+|   buffer_status_reg   | Flip-flop |   2   |  Y  | N  | N  | N  | N  | N  | N  |
+|       load_reg        | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      address_reg      | Flip-flop |  10   |  Y  | N  | N  | N  | N  | N  | N  |
+|       value_reg       | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|    decay_mode_reg     | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+|    adder_model_reg    | Flip-flop |   2   |  Y  | N  | N  | N  | N  | N  | N  |
+|  init_mode_adder_reg  | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+=================================================================================
+Presto compilation completed successfully. (controller)
+Information: Building the design 'accumulator'. (HDL-193)
+
+Inferred memory devices in process
+        in routine accumulator line 25 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../accumulator/accumulator.v'.
+==================================================================================
+|     Register Name      |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+==================================================================================
+|  accumulated_reg_reg   | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+| prev_time_step_val_reg | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|  accumulated_out_reg   | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+==================================================================================
+
+Inferred memory devices in process
+        in routine accumulator line 45 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../accumulator/accumulator.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   weight_addr_reg   | Flip-flop |  160  |  Y  | N  | N  | N  | N  | N  | N  |
+|    write_ptr_reg    | Flip-flop |   5   |  Y  | N  | N  | N  | N  | N  | N  |
+|    prev_load_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|  weight_value_reg   | Flip-flop |  512  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (accumulator)
+Information: Building the design 'potential_decay'. (HDL-193)
+
+Inferred memory devices in process
+        in routine potential_decay line 93 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../decay/potential_decay.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    prev_load_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      start_reg      | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine potential_decay line 106 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../decay/potential_decay.v'.
+======================================================================================
+|       Register Name        |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+======================================================================================
+|     prev_time_step_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+| output_potential_decay_reg | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+======================================================================================
+
+Inferred memory devices in process
+        in routine potential_decay line 115 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../decay/potential_decay.v'.
+==================================================================================
+|     Register Name      |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+==================================================================================
+| membrane_potential_reg | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+==================================================================================
+Presto compilation completed successfully. (potential_decay)
+Information: Building the design 'potential_adder'. (HDL-193)
+
+Inferred memory devices in process
+        in routine potential_adder line 55 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../adder/potential_adder.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    abv_start_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|    bv_start_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine potential_adder line 71 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../adder/potential_adder.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|        d_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|    prev_load_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|   v_threshold_reg   | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|        u_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|        a_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|        b_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|        c_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine potential_adder line 101 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../adder/potential_adder.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    clear_mul_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+| prev_time_step_reg  | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|   adder_send_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|   adder_start_reg   | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      done_reg       | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine potential_adder line 130 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../adder/potential_adder.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  weight_added_reg   | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|      spike_reg      | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+| final_potential_reg | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (potential_adder)
+Information: Building the design 'multiplier_32bit'. (HDL-193)
+
+Inferred memory devices in process
+        in routine multiplier_32bit line 18 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/multiplier_32bit.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   prev_start_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine multiplier_32bit line 22 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/multiplier_32bit.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     product_reg     | Flip-flop |  64   |  Y  | N  | N  | N  | N  | N  | N  |
+|      count_reg      | Flip-flop |   6   |  Y  | N  | N  | N  | N  | N  | N  |
+|     running_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|      done_reg       | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|     result_reg      | Flip-flop |  64   |  Y  | N  | N  | N  | N  | N  | N  |
+|  multiplicand_reg   | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|   multiplier_reg    | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (multiplier_32bit)
+Information: Building the design 'shifter_32bit'. (HDL-193)
+
+Statistics for case statements in always block at line 22 in file
+        '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/shifter_32bit.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            37            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+        in routine shifter_32bit line 18 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/shifter_32bit.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   prev_start_reg    | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+        in routine shifter_32bit line 22 in file
+                '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/../utils/shifter_32bit.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    shift_reg_reg    | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+|      count_reg      | Flip-flop |   5   |  Y  | N  | N  | N  | N  | N  | N  |
+|      done_reg       | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|     running_reg     | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|    data_out_reg     | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (shifter_32bit)
+1
+# Write out the elaborated netlist
+write_file -hier -f ddc -output neuron_unmapped.ddc
+Writing ddc file 'neuron_unmapped.ddc'.
+1
+# Set Metal Routing Directions
+set_preferred_routing_direction -layers {M1 M3 M5 M7} -direction horizontal
+Information: linking reference library : /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_hvt.ndm. (PSYN-878)
+Information: linking reference library : /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_lvt.ndm. (PSYN-878)
+Information: linking reference library : /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/CLIBs/saed32_rvt.ndm. (PSYN-878)
+Warning: Default routing directions were assigned to all the layers. (DCT-306)
+
+  Linking design 'neuron'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (7 designs)               /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/neuron.db, etc
+  saed32hvt_ss0p75v125c (library) /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75v125c.db
+  saed32hvt_ss0p75vn40c (library) /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75vn40c.db
+  saed32lvt_ss0p75v125c (library) /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75v125c.db
+  saed32lvt_ss0p75vn40c (library) /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75vn40c.db
+
+Information: No preferred routing direction found for design layer M1. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M2. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M3. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M4. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M5. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M6. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M7. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer M8. Using reference direction V. (DCT-035)
+Information: No preferred routing direction found for design layer M9. Using reference direction H. (DCT-035)
+Information: No preferred routing direction found for design layer MRDL. Using reference direction V. (DCT-035)
+1
+set_preferred_routing_direction -layers {M2 M4 M6 M8 MRDL} -direction vertical
+1
+# Source timing and other constraints
+source neuron.con
+Current design is 'neuron'.
+Warning: The driving cell SDFFARX2_LVT has multiple outputs, -pin is required. (UID-989)
+1
+# Compile the design
+compile_ultra
+Loading db file '/storage/synopsys/syn/V-2023.12-SP5-3/libraries/syn/dw_foundation.sldb'
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 4%, Ram Free: 3 GB, Swap Free: 15 GB, Work Disk Free: 14 GB, Tmp Disk Free: 7 GB
+Alib files are up-to-date.
+
+TLU+ File = /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/tech/saed32nm_1p9m_Cmax.tluplus
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+[ Passed! ]
+----------------- Check Ends ------------------
+Warning: Total of 588 technology library cells with the same names are found. Run '-check_only' with 'compile_ultra' to see more details. (OPT-1434)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | V-2023.12-DWBB_202312.5 |     *     |
+| Licensed DW Building Blocks        | V-2023.12-DWBB_202312.5 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler NXT Topographical                                                 |
+| Command Line | compile_ultra                                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 3475                                   |
+| Number of User Hierarchies                              | 12                                     |
+| Sequential Cell Count                                   | 2260                                   |
+| Macro Count                                             | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 2                                      |
+| Number of Voltage Areas                                 | 0                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 466                                    |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 262 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Uniquified 4 instances of design 'multiplier_32bit'. (OPT-1056)
+Information: Uniquified 4 instances of design 'shifter_32bit'. (OPT-1056)
+  Simplifying Design 'neuron'
+Information: The register 'decay/izi2/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[32]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[63]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/result_reg[63]' will be removed. (OPT-1207)
+
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer M1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer M1 : 2e-06 2e-06 (RCEX-011)
+Information: Library Derived Cap for layer M2 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer M2 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M3 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M3 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M4 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M4 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M5 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M5 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M6 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M6 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M7 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M7 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M8 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M8 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M9 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M9 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer MRDL : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer MRDL : 1.8e-07 1.8e-07 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Horizontal Res : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Vertical Res : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 4.6e-07 4.6e-07 (RCEX-011)
+  Loading target library 'saed32hvt_ss0p75vn40c'
+  Loading target library 'saed32lvt_ss0p75vn40c'
+Loaded alib file './alib-52/saed32hvt_ss0p75v125c.db.alib'
+Loaded alib file './alib-52/saed32hvt_ss0p75vn40c.db.alib'
+Loaded alib file './alib-52/saed32lvt_ss0p75v125c.db.alib' (placeholder)
+Loaded alib file './alib-52/saed32lvt_ss0p75vn40c.db.alib' (placeholder)
+Warning: Operating condition ss0p75v125c set on design neuron has different process,
+voltage and temperatures parameters than the parameters at which target library 
+saed32hvt_ss0p75vn40c is characterized. Delays may be inaccurate as a result. (OPT-998)
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy controller before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy acc before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy adder before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/v_squared_mul before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/izi1 before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy adder/multIzhiaBVu before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy adder/multIzhiBV before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/izi2 before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/lif8 before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/lif4 before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy decay/lif2 before Pass 1 (OPT-776)
+Information: Ungrouping 12 of 13 hierarchies before Pass 1 (OPT-775)
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'neuron'
+Information: Added key list 'DesignWare' to design 'neuron'. (DDB-72)
+Information: The register 'decay/izi2/multiplier_reg[31]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[7]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[6]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi2/multiplier_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: In design 'neuron', the register 'decay/prev_time_step_reg' is removed because it is merged to 'adder/prev_time_step_reg'. (OPT-1215)
+Information: In design 'neuron', the register 'decay/lif2/prev_start_reg' is removed because it is merged to 'decay/izi2/prev_start_reg'. (OPT-1215)
+Information: In design 'neuron', the register 'decay/lif4/prev_start_reg' is removed because it is merged to 'decay/izi2/prev_start_reg'. (OPT-1215)
+Information: In design 'neuron', the register 'decay/lif8/prev_start_reg' is removed because it is merged to 'decay/izi2/prev_start_reg'. (OPT-1215)
+Information: In design 'neuron', the register 'decay/v_squared_mul/prev_start_reg' is removed because it is merged to 'decay/izi2/prev_start_reg'. (OPT-1215)
+ Implement Synthetic for 'neuron'.
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The library cell 'PMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 100.00%, saed32cell_lvt 0.00%
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+Information: The register 'decay/lif2/count_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif4/count_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif8/count_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi1/count_reg[4]' is a constant and will be removed. (OPT-1206)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 15.10%, saed32cell_lvt 84.90%
+
+  Beginning Global Optimizations
+  ------------------------------
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Mapping 'neuron_DP_OP_584J1_122_969_2'
+Information: The register 'decay/izi2/product_reg[63]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/izi2/product_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiBV/product_reg[32]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[63]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[62]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[61]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[60]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[59]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[58]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[57]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[56]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[55]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[54]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[53]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[52]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[51]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[50]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[49]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[48]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[47]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[46]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[45]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[44]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[43]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[42]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[41]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[40]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[39]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[38]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[37]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[36]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[35]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[34]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[33]' will be removed. (OPT-1207)
+Information: The register 'decay/v_squared_mul/product_reg[32]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[63]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[62]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[61]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[60]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[59]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[58]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[57]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[56]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[55]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[54]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[53]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[52]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[51]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[50]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[49]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[48]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[47]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[46]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[45]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[44]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[43]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[42]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[41]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[40]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[39]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[38]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[37]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[36]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[35]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[34]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[33]' will be removed. (OPT-1207)
+Information: The register 'adder/multIzhiaBVu/product_reg[32]' will be removed. (OPT-1207)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 17.76%, saed32cell_lvt 82.24%
+
+  Beginning Delay Optimization
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:42   36737.8      5.16    5848.2    3236.4                           2715861248.0000
+    0:00:47   36623.7      2.16    2041.7    2605.4                           3989107712.0000
+    0:00:47   36623.7      2.16    2041.7    2605.4                           3989107712.0000
+    0:01:03   37423.5      2.03    2009.8    2685.2                           4081421568.0000
+    0:01:03   37423.5      2.03    2009.8    2685.2                           4081421568.0000
+    0:01:07   37427.0      1.65    1190.0    2655.8                           4335846912.0000
+    0:01:07   37427.0      1.65    1190.0    2655.8                           4335846912.0000
+    0:01:08   36944.7      1.65     946.3    2635.4                           4580156416.0000
+Information: The register 'decay/lif2/count_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif8/count_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif4/count_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/izi1/count_reg[3]' is a constant and will be removed. (OPT-1206)
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 4.60%, saed32cell_lvt 95.40%
+Information: The register 'decay/izi1/count_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif4/count_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif8/count_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'decay/lif2/count_reg[2]' is a constant and will be removed. (OPT-1206)
+    0:01:13   36790.6      1.61     884.0    2612.9                           4663873536.0000
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75vn40c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75vn40c.db'
+Warning: Design 'neuron' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'clk': 1958 load(s), 1 driver(s)
+  Loading design 'neuron'
+Warning: Design 'neuron' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Information: The library cell 'PMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_HVT' in the library 'saed32hvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_LVT' in the library 'saed32lvt_ss0p75v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer M1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer M1 : 2e-06 2e-06 (RCEX-011)
+Information: Library Derived Cap for layer M2 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer M2 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M3 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M3 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M4 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M4 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M5 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M5 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M6 : 0.094 0.094 (RCEX-011)
+Information: Library Derived Res for layer M6 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M7 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M7 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M8 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer M8 : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Cap for layer M9 : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer M9 : 1.7e-06 1.7e-06 (RCEX-011)
+Information: Library Derived Cap for layer MRDL : 0.11 0.11 (RCEX-011)
+Information: Library Derived Res for layer MRDL : 1.8e-07 1.8e-07 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Horizontal Res : 1.8e-06 1.8e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.11 0.11 (RCEX-011)
+Information: Library Derived Vertical Res : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 4.6e-07 4.6e-07 (RCEX-011)
+
+Running Main Compile placer.
+Placing standard cells from scratch.
+...25%...50%...75%...100% done.
+Running Main Compile placer - done.
+
+
+ Collecting Buffer Trees ... Found 486
+
+ Processing Buffer Trees ... 
+
+    [49]  10% ...
+    [98]  20% ...
+    [147]  30% ...
+    [196]  40% ...
+    [245]  50% ...
+    [294]  60% ...
+    [343]  70% ...
+    [392]  80% ...
+    [441]  90% ...
+    [486] 100% Done ...
+
+
+Information: Automatic high-fanout synthesis deletes 868 cells. (HFS-802)
+Information: Automatic high-fanout synthesis adds 219 new cells. (PSYN-864)
+
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 5.86%, saed32cell_lvt 94.14%
+
+
+  Beginning Timing Optimizations
+  ------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:01:20   35651.3      1.90     901.5   15558.9                           4588965376.0000
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+    0:01:24   35639.1      1.90     901.4   15558.9                           4579615744.0000
+    0:01:25   35220.5      1.78     895.6   14828.8                           4297845248.0000
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ------------------------------------
+    0:01:26   35828.7      2.30     915.7       0.0                           4398740992.0000
+    0:01:26   35828.7      2.30     915.7       0.0                           4398740992.0000
+Info-lpmode: computing default table with library = lib11
+    0:01:26   35828.7      2.30     915.7       0.0                           4398740992.0000
+    0:01:30   35898.3      1.18     294.7     547.9                           4965899776.0000
+    0:01:30   35898.3      1.18     294.7     547.9                           4965899776.0000
+    0:01:33   36118.9      0.90     145.7     697.4                           5034299392.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 11.27%, saed32cell_lvt 88.73%
+
+  Beginning Delay Optimization HSVT Pass
+  --------------------------------------
+    0:01:34   36118.9      0.90     145.7     697.4                           5034299392.0000
+    0:01:34   36116.4      0.89     146.0     697.4                           5033445888.0000
+    0:01:34   36116.4      0.89     146.0     697.4                           5033445888.0000
+    0:01:35   36121.5      0.88     146.1     775.6                           5032842240.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 11.30%, saed32cell_lvt 88.70%
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:01:36   36121.5      0.88     146.1     775.6                           5032842240.0000
+    0:01:36   36121.7      0.88     142.0     777.4                           5036809728.0000
+    0:01:36   36121.7      0.88     142.0     777.4                           5036809728.0000
+    0:01:44   36268.1      0.71     120.9     805.1                           5066956288.0000
+    0:01:44   36268.1      0.71     120.9     805.1                           5066956288.0000
+    0:01:47   36315.4      0.71     120.7     805.1                           5071572480.0000
+    0:01:47   36315.4      0.71     120.7     805.1                           5071572480.0000
+    0:01:48   36339.0      0.70     120.4     751.2                           5082583552.0000
+    0:01:48   36339.0      0.70     120.4     751.2                           5082583552.0000
+    0:01:50   36324.5      0.70     120.3     751.2                           5078287360.0000
+    0:01:52   36366.0      0.67     111.2     738.6                           5086903808.0000
+    0:01:57   36408.9      0.66     110.3     746.1                           5096408576.0000
+    0:01:58   36408.9      0.66     110.3     746.1                           5096408576.0000
+    0:02:02   35949.9      0.68     105.0     721.5                           5014632960.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 12.75%, saed32cell_lvt 87.25%
+
+
+  Beginning High Effort Optimization Phase
+  ----------------------------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 12.75%, saed32cell_lvt 87.25%
+
+
+  Beginning Timing Optimization
+  -----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:02:02   35949.9      0.68     105.0     721.5                           5014632960.0000
+    0:02:02   35949.9      0.68     105.0     721.5                           5014632960.0000
+    0:02:03   35890.5      0.68      88.0     272.1                           5024594432.0000
+    0:02:03   35890.5      0.68      88.0     272.1                           5024594432.0000
+    0:02:04   35898.9      0.68      87.9     272.1                           5028277760.0000
+    0:02:04   35898.9      0.68      87.9     272.1                           5028277760.0000
+    0:02:04   35932.1      0.66      87.6     272.2                           5036055040.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 12.42%, saed32cell_lvt 87.58%
+
+
+  High Effort Optimization Phase Complete
+  ---------------------------------------
+
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_hvt 12.42%, saed32cell_lvt 87.58%
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75v125c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75vn40c.db'
+Loading db file '/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75vn40c.db'
+  Loading target library 'saed32hvt_ss0p75vn40c'
+  Loading target library 'saed32lvt_ss0p75vn40c'
+CPU Load: 11%, Ram Free: 2 GB, Swap Free: 15 GB, Work Disk Free: 14 GB, Tmp Disk Free: 7 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+# Generate reports
+report_timing
+Information: Updating design information... (UID-85)
+Warning: Design 'neuron' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : neuron
+Version: V-2023.12-SP5-3
+Date   : Fri Feb 28 19:05:02 2025
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ss0p75v125c   Library: saed32hvt_ss0p75v125c
+Wire Load Model Mode: Inactive.
+
+  Startpoint: controller/neuron_mode_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: acc/accumulated_reg_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  controller/neuron_mode_reg/CLK (DFFX1_LVT)              0.00 #     0.00 r
+  controller/neuron_mode_reg/Q (DFFX1_LVT)                0.17       0.17 f
+  U8026/Y (INVX4_LVT)                                     0.05 *     0.22 r
+  U7960/Y (INVX16_LVT)                                    0.03 *     0.25 f
+  U5084/Y (MUX21X2_LVT)                                   0.12 *     0.37 f
+  U8028/Y (INVX4_LVT)                                     0.06 *     0.43 r
+  U7695/Y (XOR2X2_LVT)                                    0.11 *     0.54 f
+  U5276/Y (NAND4X0_LVT)                                   0.07 *     0.61 r
+  U8639/Y (NOR4X0_LVT)                                    0.14 *     0.75 f
+  U8666/Y (OR2X2_LVT)                                     0.07 *     0.82 f
+  U8647/Y (OR3X1_LVT)                                     0.07 *     0.89 f
+  U5285/Y (OR4X4_LVT)                                     0.17 *     1.06 f
+  U7083/Y (OR3X1_LVT)                                     0.07 *     1.13 f
+  U7082/Y (OR3X2_LVT)                                     0.10 *     1.23 f
+  U8643/Y (INVX8_LVT)                                     0.06 *     1.29 r
+  U7277/Y (AOI22X1_LVT)                                   0.12 *     1.41 f
+  U5744/Y (NAND4X0_LVT)                                   0.06 *     1.47 r
+  U5745/Y (OR2X2_LVT)                                     0.08 *     1.55 r
+  U5247/Y (INVX2_LVT)                                     0.02 *     1.57 f
+  U8455/Y (AND2X1_LVT)                                    0.06 *     1.63 f
+  U8260/Y (OA21X1_LVT)                                    0.10 *     1.73 f
+  U8408/Y (OA21X1_LVT)                                    0.09 *     1.82 f
+  U8403/Y (OA21X1_LVT)                                    0.10 *     1.92 f
+  U5173/Y (INVX4_LVT)                                     0.04 *     1.96 r
+  U8043/Y (AO21X1_LVT)                                    0.10 *     2.06 r
+  U8760/Y (INVX4_LVT)                                     0.05 *     2.10 f
+  U8324/Y (OA21X1_LVT)                                    0.09 *     2.20 f
+  U8323/Y (INVX2_LVT)                                     0.03 *     2.23 r
+  U8303/Y (XNOR2X2_LVT)                                   0.11 *     2.33 r
+  U8747/Y (AO22X1_LVT)                                    0.07 *     2.40 r
+  acc/accumulated_reg_reg[31]/D (DFFX1_LVT)               0.00 *     2.40 r
+  data arrival time                                                  2.40
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  clock uncertainty                                      -0.20       1.80
+  acc/accumulated_reg_reg[31]/CLK (DFFX1_LVT)             0.00       1.80 r
+  library setup time                                     -0.06       1.74
+  data required time                                                 1.74
+  --------------------------------------------------------------------------
+  data required time                                                 1.74
+  data arrival time                                                 -2.40
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.66
+
+
+1
+report_area
+ 
+****************************************
+Report : area
+Design : neuron
+Version: V-2023.12-SP5-3
+Date   : Fri Feb 28 19:05:02 2025
+****************************************
+
+Library(s) Used:
+
+    saed32hvt_ss0p75v125c (File: /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32hvt_ss0p75v125c.db)
+    saed32lvt_ss0p75v125c (File: /home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/synopsys/dc_compiler/neuron_int/ref/DBs/saed32lvt_ss0p75v125c.db)
+
+Number of ports:                           23
+Number of nets:                         11868
+Number of cells:                        11539
+Number of combinational cells:           9575
+Number of sequential cells:              1958
+Number of macros/black boxes:               0
+Number of buf/inv:                       1897
+Number of references:                      78
+
+Combinational area:              22870.418574
+Buf/Inv area:                     2884.788564
+Noncombinational area:           13061.731282
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 35932.149857
+Total area:                 undefined
+1
+report_qor
+ 
+****************************************
+Report : qor
+Design : neuron
+Version: V-2023.12-SP5-3
+Date   : Fri Feb 28 19:05:02 2025
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              28.00
+  Critical Path Length:          2.40
+  Critical Path Slack:          -0.66
+  Critical Path Clk Period:      2.00
+  Total Negative Slack:        -87.61
+  No. of Violating Paths:      319.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:              11533
+  Buf/Inv Cell Count:            1897
+  Buf Cell Count:                 271
+  Inv Cell Count:                1626
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      9575
+  Sequential Cell Count:         1958
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    22870.418574
+  Noncombinational Area: 13061.731282
+  Buf/Inv Area:           2884.788564
+  Total Buffer Area:           722.02
+  Total Inverter Area:        2162.77
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  Net XLength        :      105705.30
+  Net YLength        :       96703.80
+  -----------------------------------
+  Cell Area:             35932.149857
+  Design Area:           35932.149857
+  Net Length        :       202409.09
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         11868
+  Nets With Violations:            16
+  Max Trans Violations:             8
+  Max Cap Violations:              11
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    2.88
+  Logic Optimization:                 16.34
+  Mapping Optimization:               77.77
+  -----------------------------------------
+  Overall Compile Time:              126.42
+  Overall Compile Wall Clock Time:   128.98
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.66  TNS: 87.61  Number of Violating Paths: 319
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+# Write the mapped design
+write -hierarchy -format ddc -output neuon_mapped.ddc 
+Writing ddc file 'neuon_mapped.ddc'.
+1
+write_icc2_files -force -output neuron_mapped_icc2
+Using operating conditions 'ss0p75v125c' found in library 'saed32hvt_ss0p75v125c'.
+Warning: Current operating conditions specify best_case_tree
+        as the interconnect model. Annotated resistance will be ignored in
+        this case. (UID-389)
+Information: There is no user-defined operating conditions in the design. The tool is inferring operating conditions 'ss0p75v125c' from the library 'saed32hvt_ss0p75v125c'. (DCT-399)
+Information: During the execution of write_icc2_files warning messages were issued, please check neuron_mapped_icc2/write_icc2_files.log files. (DCT-228)
+1
+1
+dcnxt_shell> gui_start
+Current design is 'neuron'.
+Current design is 'neuron'.
+dcnxt_shell-topo> exit

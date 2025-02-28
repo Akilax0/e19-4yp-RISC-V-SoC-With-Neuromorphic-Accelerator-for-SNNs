@@ -1,0 +1,1 @@
+dcnxt_shell -topo -gui -output_log_file output.log -f script.tcl
