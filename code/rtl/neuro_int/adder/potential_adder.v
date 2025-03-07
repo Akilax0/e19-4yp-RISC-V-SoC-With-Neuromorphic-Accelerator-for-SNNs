@@ -16,6 +16,7 @@ module potential_adder (
 
     // Common Signals
     reg [31:0] v_threshold;
+    reg start;
 
     reg prev_load, prev_time_step;
    
@@ -34,18 +35,29 @@ module potential_adder (
 
     always @(posedge clk) begin
         if (rst) begin
-            final_potential <= 0;
-            spike <= 0;
-            done <= 0;
+            start <= 0;
         end else if (init_mode == `DEFAULT) begin
             prev_time_step <= time_step;
             if (time_step && !prev_time_step) begin
-                final_potential <= (input_weight + decayed_potential);
-                spike <= ((input_weight + decayed_potential) > v_threshold);
-                done <= 1;
+                start <= 1;
             end else begin
-                done <= 0;
+                start <= 0;
             end
+        end
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            final_potential <= 0;
+            spike <= 0;
+            done <= 0;
+        end else if(start) begin
+            final_potential <= (input_weight + decayed_potential);
+            spike <= ((input_weight + decayed_potential) > v_threshold);
+            done <= 1;
+        end else begin
+            spike <= 0;
+            done <= 0;
         end
     end
 endmodule

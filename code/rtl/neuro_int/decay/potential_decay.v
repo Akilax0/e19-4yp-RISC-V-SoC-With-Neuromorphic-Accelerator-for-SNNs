@@ -19,27 +19,25 @@ module potential_decay(
         if (rst) begin
             output_potential_decay <= 0;
         end else if (time_step && !prev_time_step) begin
-            output_potential_decay <= calculated_potential;
+            if (mode == `LIF0) begin
+                // Do nothing
+            end else if (mode == `LIF2) begin
+                output_potential_decay <= {membrane_potential[31], membrane_potential[31:1]};
+            end else if (mode == `LIF4) begin
+                output_potential_decay <= {{2{membrane_potential[31]}}, membrane_potential[31:2]};
+            end else if (mode == `LIF8) begin
+                output_potential_decay <= {{3{membrane_potential[31]}}, membrane_potential[31:3]};
+            end else if (mode == `LIF24) begin
+                output_potential_decay <= {membrane_potential[31], membrane_potential[31:1]} + {{2{membrane_potential[31]}}, membrane_potential[31:2]};
+            end
         end
     end
 
     always @(posedge clk) begin
-        if (rst) begin
-            calculated_potential <= 0;
-        end else if (mode == `LIF0) begin
-            // Do nothing
-        end else if (mode == `LIF2) begin
-            calculated_potential <= {membrane_potential[31], membrane_potential[31:1]};
-        end else if (mode == `LIF4) begin
-            calculated_potential <= {{2{membrane_potential[31]}}, membrane_potential[31:2]};
-        end else if (mode == `LIF8) begin
-            calculated_potential <= {{3{membrane_potential[31]}}, membrane_potential[31:3]};
-        end else if (mode == `LIF24) begin
-            calculated_potential <= {membrane_potential[31], membrane_potential[31:1]} + {{2{membrane_potential[31]}}, membrane_potential[31:2]};
-        end
-
         prev_load <= load;
-        if (load && !prev_load) begin
+        if (rst) begin
+            membrane_potential <= 0;
+        end else if (load && !prev_load) begin
             membrane_potential <= new_potential;
         end
     end
