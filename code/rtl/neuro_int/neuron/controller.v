@@ -8,10 +8,8 @@ module controller(
     output reg [31:0] value,
     output reg [9:0] address,
     output reg [2:0] decay_mode,
-    output reg [2:0] init_mode_adder,
-    output reg [1:0] adder_model,
-    output reg init_mode_acc,
-    output reg neuron_mode
+    output reg [1:0] init_mode_adder,
+    output reg init_mode_acc
 );
 
     reg [7:0] controller_mode;
@@ -19,7 +17,7 @@ module controller(
     reg [7:0] buffer [2:0];
     reg [1:0] buffer_status;
     reg [1:0] buffer_mode;
-    reg data_ready, prev_load_data;
+    reg data_ready, prev_load_data, neuron_mode;
 
     always @(posedge clk) begin
         prev_load_data <= load_data;
@@ -38,7 +36,6 @@ module controller(
             address <= 0;
             value <= 0;
             decay_mode <= 0;
-            adder_model <= 0;
             init_mode_adder <= 0;
             init_mode_acc <= 0;
             controller_mode <= 0;
@@ -55,8 +52,6 @@ module controller(
                     load <= 1;
                     neuron_mode <= 0;
                     controller_status <= `MODE_SELECT;
-                    address <= 0;
-                    value <= 0;
                 end else begin
                     load <= 0;
                     neuron_mode <= 1;
@@ -64,25 +59,19 @@ module controller(
                     controller_status <= `MODE_LOAD;
                 end
             end else if (controller_status == `MODE_LOAD) begin
-                buffer[buffer_status] <= data;
-                buffer_status <= buffer_status + 1;
-                if (buffer_status == `ADDRESS_DONE) begin
-                    decay_mode <= buffer[0][2:0];
-                    init_mode_adder <= buffer[0][5:3];
-                    adder_model <= buffer[0][7:6];
-                    init_mode_acc <= data[0];
-                    buffer_status <= 0;
-                    if (controller_mode == `SET_CONTROL_SIGNALS) begin
-                        controller_status <= `MODE_SELECT;
-                    end else begin
-                        controller_status <= `MODE_BUFFER;
-                        if(controller_mode == `ADDR_WEIGHT_SET) begin
-                            buffer_mode <= `BUFFER_ADDRESS;
-                        end else if(controller_mode == `WEIGHT_SET) begin
-                            buffer_mode <= `BUFFER_VALUE;
-                        end
-                    end                    
-                end
+                decay_mode <= data[2:0];
+                init_mode_adder <= data[4:3];
+                init_mode_acc <= data[5];
+                if (controller_mode == `SET_CONTROL_SIGNALS) begin
+                    controller_status <= `MODE_SELECT;
+                end else begin
+                    controller_status <= `MODE_BUFFER;
+                    if(controller_mode == `ADDR_WEIGHT_SET) begin
+                        buffer_mode <= `BUFFER_ADDRESS;
+                    end else if(controller_mode == `WEIGHT_SET) begin
+                        buffer_mode <= `BUFFER_VALUE;
+                    end
+                end                    
             end else if (controller_status == `MODE_BUFFER) begin
                 buffer[buffer_status] <= data;
                 buffer_status <= buffer_status + 1;
@@ -101,6 +90,9 @@ module controller(
                     end
                 end
             end
+        end else if(!neuron_mode) begin
+            address <= 0;
+            value <= 0;
         end
     end
 

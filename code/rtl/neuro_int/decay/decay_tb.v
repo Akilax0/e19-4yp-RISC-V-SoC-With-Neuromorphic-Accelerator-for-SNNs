@@ -63,7 +63,7 @@ module potential_decay_tb;
         load = 1;
         #10 load = 0;
         
-        #20 mode = `IZHI; 
+        #20 mode = `LIF2; 
 
         // End simulation
         #5000 $finish;

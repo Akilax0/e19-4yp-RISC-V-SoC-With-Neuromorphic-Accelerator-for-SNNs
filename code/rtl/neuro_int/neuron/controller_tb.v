@@ -10,11 +10,11 @@ module controller_tb();
     wire [31:0] value;
     wire [9:0] address;
     wire [2:0] decay_mode;
-    wire [2:0] init_mode_adder;
+    wire [1:0] init_mode_adder;
     wire [1:0] adder_model;
     wire init_mode_acc;
 
-    Controller_N controller(
+    controller controller(
         .data(data),
         .clk(clk),
         .rst(rst),
@@ -24,7 +24,6 @@ module controller_tb();
         .address(address),
         .decay_mode(decay_mode),
         .init_mode_adder(init_mode_adder),
-        .adder_model(adder_model),
         .init_mode_acc(init_mode_acc)
     );
 
@@ -40,11 +39,11 @@ module controller_tb();
         load_data = 0;
         #10 rst = 0;
 
+        // change testbench inputs
+
         #30 data = 8'b11111111;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00111000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
+        #30 data = 8'b11111100;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b10101111;
         load_data <= 1; #10 load_data <= 0;
@@ -65,9 +64,7 @@ module controller_tb();
 
         #30 data = 8'b11111110;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00111111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
+        #30 data = 8'b11101000;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b10101111;
         load_data <= 1; #10 load_data <= 0;
@@ -84,9 +81,7 @@ module controller_tb();
 
         #30 data = 8'b11111110;
         load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00001000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
+        #30 data = 8'b11111000;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b10101111;
         load_data <= 1; #10 load_data <= 0;
@@ -95,112 +90,6 @@ module controller_tb();
         #30 data = 8'b00000011;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00010000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00011000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00101000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111110;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00110000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b10101111;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000010;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000011;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00100100;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
-        load_data <= 1; #10 load_data <= 0;
-
-                #50;
-
-        #30 data = 8'b11111101;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000001;
-        load_data <= 1; #10 load_data <= 0;
-        #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
         #30 data = 8'b00000000;
         load_data <= 1; #10 load_data <= 0;
