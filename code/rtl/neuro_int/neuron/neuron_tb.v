@@ -1,8 +1,3 @@
-`include "../utils/encording.v"
-`include "../decay/potential_decay.v"
-`include "../adder/potential_adder.v"
-`include "../accumulator/accumulator.v"
-`include "controller.v"
 `include "neuron.v"
 `timescale 1ns/100ps
 
