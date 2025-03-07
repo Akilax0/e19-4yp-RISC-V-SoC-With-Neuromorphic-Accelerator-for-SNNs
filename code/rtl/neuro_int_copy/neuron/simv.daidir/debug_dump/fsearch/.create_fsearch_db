@@ -1,9 +1,0 @@
-#!/bin/sh -h 
-PYTHONHOME=/storage/synopsys/vcs/W-2024.09-SP1/etc/search/pyh
-export PYTHONHOME
-PYTHONPATH=/storage/synopsys/vcs/W-2024.09-SP1/linux64/lib/pylib27
-export PYTHONPATH
-LD_LIBRARY_PATH=/storage/synopsys/vcs/W-2024.09-SP1/linux64/lib:/storage/synopsys/vcs/W-2024.09-SP1/linux64/lib/pylib27
-export LD_LIBRARY_PATH
-/storage/synopsys/vcs/W-2024.09-SP1/linux64/bin/vcsfind_create_index.exe  -z  "/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/simv.daidir/debug_dump/fsearch/./idents_pjohzZ.xml.gz" "/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/simv.daidir/debug_dump/fsearch/./idents_tapi.xml.gz" -o "/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/simv.daidir/debug_dump/fsearch/fsearch.db_tmp"
-\mv "/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/simv.daidir/debug_dump/fsearch/fsearch.db_tmp" "/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/simv.daidir/debug_dump/fsearch/fsearch.db"

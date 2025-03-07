@@ -1,3 +1,0 @@
-Command Line: /storage/synopsys/vcs/W-2024.09-SP1/linux64/bin/elabcom -simflow -KDBRESOLVER -simvdaidir simv.daidir -saveLevel -ssv -ssy -q -logdir simv.daidir/kdbresolverLog
-uname(Linux localhost.localdomain 4.18.0-553.36.1.el8_10.x86_64 #1 SMP Wed Jan 22 03:07:54 EST 2025 x86_64)
-au time 0.035721 0.011692 0.007249 delta 95956992 95956992 total 347975680 347975680

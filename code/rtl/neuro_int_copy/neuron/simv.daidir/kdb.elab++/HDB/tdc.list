@@ -1,8 +1,0 @@
-../accumulator/accumulator.v
-../adder/potential_adder.v
-../decay/potential_decay.v
-../utils/multiplier_32bit.v
-../utils/shifter_32bit.v
-controller.v
-neuron.v
-neuron_tb.v
