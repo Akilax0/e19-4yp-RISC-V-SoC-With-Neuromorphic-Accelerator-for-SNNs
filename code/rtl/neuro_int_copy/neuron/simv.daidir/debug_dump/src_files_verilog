@@ -1,0 +1,9 @@
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/accumulator/accumulator.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/adder/potential_adder.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/decay/potential_decay.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/controller.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/neuron.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/neuron/neuron_tb.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/utils/encording.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/utils/multiplier_32bit.v
+/home/e19129/projects/e19-4yp-RISC-V-SoC-With-Neuromorphic-Accelerator-for-SNNs/code/rtl/neuro_int/utils/shifter_32bit.v
