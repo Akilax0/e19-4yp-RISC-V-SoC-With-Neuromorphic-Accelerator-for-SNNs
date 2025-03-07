@@ -217,4 +217,10 @@ module neuron_tb ();
         $finish;
     end
 
+initial begin
+$fsdbDumpfile("neuron_simulation.fsdb");
+$fsdbDumpvars("+all");
+$fsdbDumpMDA();
+end
+
 endmodule

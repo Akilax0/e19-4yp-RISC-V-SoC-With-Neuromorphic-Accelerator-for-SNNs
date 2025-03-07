@@ -1,0 +1,8 @@
+#@ # 
+#@ # Running rtl_shell Version V-2023.12-SP5-3 for linux64 -- Dec 17, 2024
+#@ # Date:   Fri Feb 28 17:19:56 2025
+#@ # Run by: e19129@localhost.localdomain
+#@ 
+
+source -echo -verbose rtla.tcl
+exit

@@ -1,0 +1,19 @@
+RTL Object name in mapping file           Expected rtl object name
+
+
+adder/done           adder_done
+adder/done           adder_done
+decay_mode[0]           decay/mode[0]
+decay_mode[1]           decay/mode[1]
+decay_mode[2]           decay/mode[2]
+decay/izi1/done           decay/izi1_done
+decay/izi1/done           decay/izi1_done
+decay/izi2/done           decay/izi2_done
+decay/izi2/done           decay/izi2_done
+decay/izi1_done           decay/izi1/done
+decay/izi2_done           decay/izi2/done
+adder_model[0]           adder/model[0]
+adder_model[0]           adder/model[0]
+adder_model[1]           adder/model[1]
+adder_model[1]           adder/model[1]
+adder_done           adder/done
