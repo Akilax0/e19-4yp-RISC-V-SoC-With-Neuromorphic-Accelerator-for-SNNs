@@ -20,6 +20,8 @@ module potential_adder (
 
     reg prev_load, prev_time_step;
    
+    // Exact sum: the weights and the potential are signed, and 33 bits hold every result
+    wire signed [32:0] sum = $signed(input_weight) + $signed(decayed_potential);
 
     always @(posedge clk) begin
         prev_load <= load;
@@ -52,8 +54,10 @@ module potential_adder (
             spike <= 0;
             done <= 0;
         end else if(start) begin
-            final_potential <= (input_weight + decayed_potential);
-            spike <= ((input_weight + decayed_potential) > v_threshold);
+            // Keep a sum that fits in 32 bits, otherwise take the nearest bound
+            final_potential <= (sum > 33'sd2147483647) ? 32'h7fffffff :
+                               (sum < -33'sd2147483648) ? 32'h80000000 : sum[31:0];
+            spike <= (sum > $signed(v_threshold));
             done <= 1;
         end else begin
             spike <= 0;
